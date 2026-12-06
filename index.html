@@ -196,7 +196,7 @@ p,.lead,.call p,.recs li,.dim p,.legal,.diag,.scen,.foot{text-align:justify;hyph
           <h1>Tu perfil inversor, sin ambigüedades</h1>
           <div class="rule"></div>
           <p>La mayoría de los test de perfil simplifican demasiado. Este aplica el marco multidimensional de la banca privada y del asesoramiento regulado: mide por separado lo que puedes asumir y lo que estás dispuesto a asumir, detecta incoherencias entre tus respuestas y aplica el límite de capacidad financiera que exige MiFID II.</p>
-          <p>Al terminar recibes un informe con tu perfil, tu banda de riesgo y una cartera de referencia, listo para descargar en PDF o llevar al constructor de carteras.</p>
+          <p>Al terminar recibes un informe con tu perfil, tu banda de riesgo y una cartera de referencia, listo para descargar en PDF.</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
             <button class="btn" id="start">Comenzar el test →</button>
           </div>
@@ -257,7 +257,7 @@ p,.lead,.call p,.recs li,.dim p,.legal,.diag,.scen,.foot{text-align:justify;hyph
 
   <div class="band" style="padding-top:0"><div class="wrap">
     <div class="sec"><span class="num" id="n-port">04</span><h2>Tu cartera de referencia</h2></div><div class="sec-rule"></div>
-    <p class="lead">Es el punto medio de tu banda, repartido entre las clases de activo con las que trabaja el constructor. No es la cartera final: el constructor la optimiza con fondos concretos dentro de los límites de tu perfil.</p>
+    <p class="lead">Es el punto medio de tu banda, repartido por grandes clases de activo. Es una referencia orientativa, no una cartera cerrada: la elección de fondos concretos y sus pesos debe respetar los límites de tu perfil.</p>
     <div class="stackbar" id="r-stack"></div>
     <table class="stack" id="r-alloc"></table>
     <div id="r-text" style="margin-top:22px"></div>
@@ -269,9 +269,9 @@ p,.lead,.call p,.recs li,.dim p,.legal,.diag,.scen,.foot{text-align:justify;hyph
   </div></div>
 
   <div class="band" style="padding-top:0"><div class="wrap">
-    <div class="sec"><span class="num" id="n-next">06</span><h2>Siguiente paso: construir la cartera</h2></div><div class="sec-rule"></div>
-    <p style="margin:0">Copia tu código de perfil y pégalo en el constructor de carteras de El rincón de Moclano. Contiene tu puntuación, tu banda de riesgo y las cinco dimensiones; no incluye ningún dato personal.</p>
-    <div class="code"><code id="r-code"></code><button class="btn" id="copy">Copiar código</button></div>
+    <div class="sec"><span class="num" id="n-next">06</span><h2>Guarda tu informe</h2></div><div class="sec-rule"></div>
+    <p style="margin:0">Descarga el informe en PDF o copia el resumen para tenerlo a mano. Te recomiendo repetir el test cada dos años, o antes si cambia algo importante en tu situación: ingresos, patrimonio, deudas u horizonte.</p>
+    <div class="code hide"><code id="r-code"></code><button class="btn" id="copy">Copiar código</button></div>
     <p class="norm" id="copy-msg" style="margin-top:8px"></p>
     <div class="nav" style="padding-bottom:0"><button class="btn ghost" id="restart">Repetir el test</button><span style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn ghost" id="copysum">Copiar resumen en texto</button><span class="pdfbar hide"><button class="btn pdfbtn">Descargar PDF</button></span></span></div>
     <p class="norm" id="pdf-msg" style="margin-top:8px"></p>
@@ -441,7 +441,7 @@ function render(fs,n,nCoh,al,cf,hCap){
   const payload={v:2,s:fs,p:pi,n:n.slice(1),c:nCoh,h:hCap,hz:A['3-1'],dd:p.dd,rv:p.rv,d:now.toISOString().slice(0,10)};
   const code='MOCLANO-PERFIL:'+btoa(JSON.stringify(payload));
   $('r-code').textContent=code;
-  $('copy').onclick=()=>copy(code,'Código copiado. Pégalo en el constructor de carteras.');
+  $('copy').onclick=()=>copy(code,'Código copiado.');
   $('copysum').onclick=()=>copy(`Perfil inversor · El rincón de Moclano (${ds})\nPerfil: ${p.name} · ${fs}/100\nRenta variable: ${p.rv[0]}–${p.rv[1]}% · Volatilidad: ${p.vol[0]}–${p.vol[1]}% · Caída máx.: −${p.dd}% · Horizonte: ${p.hz}\nDimensiones: Conocimiento ${n[1]} · Situación financiera ${n[2]} · Horizonte ${n[3]} · Tolerancia ${n[4]} · Objetivos ${n[5]} · Coherencia ${nCoh}\nCartera de referencia: ${parts.map(c=>c.l+' '+p.w[c.k]+'%').join(' · ')}\nDocumento educativo, no constituye asesoramiento.`,'Resumen copiado.');
   try{localStorage.setItem('moclano_perfil',code)}catch(e){}
   go(6);
